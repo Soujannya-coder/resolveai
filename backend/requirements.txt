@@ -2,12 +2,14 @@ fastapi
 uvicorn[standard]
 pydantic
 pydantic-settings
-sqlalchemy
 psycopg[binary]
 alembic
 python-dotenv
 litellm
 langgraph
-google-genai
+google-genai==3.3.0
 httpx
 pytest
+sqlalchemy[asyncio]
+asyncpg
+Email-validator

@@ -1,27 +1,27 @@
-from typing import List, Union
-from pydantic import AnyHttpUrl, validator
-from pydantic_settings import BaseSettings
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "ResolveAI"
     API_V1_STR: str = "/api/v1"
-    SECRET_KEY: str = "your-secret-key-change-in-production"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8  # 8 days
 
-    # CORS
-    BACKEND_CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:5173"]
+    SECRET_KEY: str = "development-only-secret"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8
 
-    # Database
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/resolveai"
+    BACKEND_CORS_ORIGINS: list[str] = [
+        "http://localhost:5173"
+    ]
 
-    # AI Settings
-    OPENAI_API_KEY: str = ""
+    DATABASE_URL: str
 
-    class Config:
-        case_sensitive = True
-        env_file = ".env"
+    GEMINI_API_KEY: str = ""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        case_sensitive=True,
+        extra="ignore",
+    )
 
 
 settings = Settings()
-
